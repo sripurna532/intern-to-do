@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intern Quest ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pink:#fce4ec;--pink2:#f48fb1;--pink3:#c2185b;
+    --lilac:#ede7f6;--lilac2:#b39ddb;--lilac3:#7c4dff;
+    --mint:#e8f5e9;--mint2:#a5d6a7;--mint3:#2e7d32;
+    --peach:#fff3e0;--peach2:#ffcc80;--peach3:#e65100;
+    --sky:#e3f2fd;--sky2:#90caf9;--sky3:#1565c0;
+    --bg:#fdf6fb;--card:#fff;--text:#3d2c4e;--muted:#9e8fb5;
+    --shadow:0 2px 16px rgba(180,140,210,0.15);
+    --border:#f3e8ff;
+  }
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
+  .container{max-width:520px;margin:0 auto}
+  h1{font-size:26px;font-weight:800;letter-spacing:-0.5px}
+  .subtitle{font-size:13px;color:var(--muted);margin-top:3px}
+  .card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);border:1.5px solid var(--border);margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+  .pill-pink{background:var(--pink);color:var(--pink3)}
+  .pill-lilac{background:var(--lilac);color:#512da8}
+  .pill-mint{background:var(--mint);color:var(--mint3)}
+  .pill-peach{background:var(--peach);color:var(--peach3)}
+  .pill-sky{background:var(--sky);color:var(--sky3)}
+  .btn{border:none;border-radius:12px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:transform 0.1s,opacity 0.1s}
+  .btn:active{transform:scale(0.96)}
+  .btn-primary{background:linear-gradient(135deg,#ce93d8,#9c6dd8);color:#fff;width:100%;margin-top:4px}
+  .btn-sm{padding:5px 12px;font-size:12px;border-radius:9px}
+  .btn-ghost{background:var(--lilac);color:#6a3eb8;border:none}
+  .btn-danger{background:var(--pink);color:var(--pink3);border:none}
+  .btn-filter{background:transparent;color:var(--muted);border:1.5px solid var(--border);font-size:12px;padding:4px 12px;border-radius:99px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s}
+  .btn-filter.active{background:#ce93d8;color:#fff;border-color:#ce93d8}
+  .xp-bar-wrap{background:var(--lilac);border-radius:99px;height:14px;overflow:hidden;margin:8px 0}
+  .xp-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ce93d8,#7c4dff);transition:width 0.6s cubic-bezier(.34,1.56,.64,1)}
+  input[type=text],select{border:1.5px solid var(--border);border-radius:11px;padding:10px 14px;font-size:14px;font-family:'Nunito',sans-serif;color:var(--text);background:#fdf6fb;outline:none;width:100%;transition:border 0.2s;margin-bottom:8px}
+  input[type=text]:focus,select:focus{border-color:var(--lilac2)}
+  .row{display:flex;gap:8px}
+  .row select{margin-bottom:8px}
+  .task-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .task-item:last-child{border-bottom:none}
+  .task-check{width:22px;height:22px;border-radius:7px;border:2px solid #ce93d8;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all 0.2s;font-size:12px;color:transparent}
+  .task-check.done{background:#ce93d8;border-color:#ce93d8;color:#fff}
+  .task-label{font-size:14px;flex:1;line-height:1.5}
+  .task-label.done{text-decoration:line-through;color:var(--muted)}
+  .task-meta{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+  .task-actions{display:flex;gap:5px;flex-shrink:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat-card{background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--border);text-align:center}
+  .stat-num{font-size:24px;font-weight:800;line-height:1}
+  .stat-label{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+  .level-badge{width:52px;height:52px;border-radius:50%;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ce93d8,#7c4dff);box-shadow:0 4px 14px rgba(124,77,255,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:linear-gradient(135deg,#ce93d8,#7c4dff);color:#fff;padding:11px 22px;border-radius:99px;font-size:13px;font-weight:800;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(124,77,255,0.35)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:998;overflow:hidden}
+  .c-piece{position:absolute;width:9px;height:9px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+  .empty{text-align:center;padding:28px 0;color:var(--muted);font-size:14px;font-weight:600}
+  .level-name{font-size:13px;color:var(--muted);font-weight:700}
+  .xp-label{font-size:11px;color:var(--muted);margin-top:2px}
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(61,44,78,0.3);z-index:100;align-items:flex-end;justify-content:center}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:24px 24px 0 0;padding:22px;width:100%;max-width:520px;border:1.5px solid var(--border)}
+  .modal-title{font-size:15px;font-weight:800;margin-bottom:14px}
+  .modal-row{display:flex;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <div class="header">
+    <div>
+      <h1>intern quest ✦</h1>
+      <div class="subtitle">your startup journey, gamified</div>
+    </div>
+    <div class="level-badge" id="lvl-badge">1</div>
+  </div>
+
+  <!-- XP Card -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div>
+        <div class="level-name">Level <span id="lvl-num">1</span> — <span id="lvl-title">intern</span></div>
+        <div class="xp-label"><span id="xp-now">0</span> / <span id="xp-next">100</span> XP to next level</div>
+      </div>
+      <div id="stars-wrap" style="display:flex;gap:3px;font-size:16px;color:#ffb300"></div>
+    </div>
+    <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+    <div class="grid2">
+      <div class="stat-card"><div class="stat-num" id="total-xp">0</div><div class="stat-label">total XP</div></div>
+      <div class="stat-card"><div class="stat-num" id="done-count">0</div><div class="stat-label">tasks done</div></div>
+    </div>
+  </div>
+
+  <!-- Add Task -->
+  <div class="card">
+    <div class="section-label">add a task</div>
+    <input type="text" id="task-input" placeholder="what's the quest?">
+    <div class="row">
+      <select id="cat-select">
+        <option value="work">💼 work</option>
+        <option value="learning">📚 learning</option>
+        <option value="networking">🤝 networking</option>
+        <option value="creative">🎨 creative</option>
+      </select>
+      <select id="xp-select">
+        <option value="10">easy · +10 xp</option>
+        <option value="25">medium · +25 xp</option>
+        <option value="50">hard · +50 xp</option>
+        <option value="100">boss · +100 xp</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="addTask()">+ add task</button>
+  </div>
+
+  <!-- Task List -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-label" style="margin-bottom:0">quests</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn-filter active" id="f-all" onclick="setFilter('all')">all</button>
+        <button class="btn-filter" id="f-active" onclick="setFilter('active')">active</button>
+        <button class="btn-filter" id="f-done" onclick="setFilter('done')">done</button>
+      </div>
+    </div>
+    <div id="task-list"></div>
+  </div>
+
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-bg" id="modal" onclick="handleModalClick(event)">
+  <div class="modal">
+    <div class="modal-title">edit quest</div>
+    <input type="text" id="edit-input" placeholder="task name">
+    <div class="modal-row">
+      <button class="btn btn-primary" style="margin-top:0" onclick="saveEdit()">save changes</button>
+      <button class="btn btn-sm btn-danger" style="padding:10px 16px;font-size:14px;border-radius:12px" onclick="closeModal()">cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CAT_COLORS = { work:'pill-sky', learning:'pill-mint', networking:'pill-pink', creative:'pill-peach' };
+  const LEVELS = [0,100,250,450,700,1000,1400,1900,2500,3200,4000];
+  const LEVEL_NAMES = ['intern','junior intern','rising star','go-getter','hustler','explorer','innovator','trailblazer','visionary','legend','startup god'];
+
+  let state = { tasks:[], xp:0, editingId:null };
+  try { const s = localStorage.getItem('iq'); if(s) state = {...state, ...JSON.parse(s)}; } catch(e) {}
+
+  function save() {
+    try { localStorage.setItem('iq', JSON.stringify({tasks:state.tasks, xp:state.xp})); } catch(e) {}
+  }
+
+  function getLevel(xp) {
+    for(let i = LEVELS.length-1; i >= 0; i--) if(xp >= LEVELS[i]) return i;
+    return 0;
+  }
+
+  function renderXP() {
+    const lvl = getLevel(state.xp);
+    const nextLvl = Math.min(lvl+1, LEVELS.length-1);
+    const base = LEVELS[lvl];
+    const next = LEVELS[nextLvl];
+    const pct = lvl >= LEVELS.length-1 ? 100 : Math.round((state.xp-base)/(next-base)*100);
+    document.getElementById('lvl-num').textContent = lvl+1;
+    document.getElementById('lvl-badge').textContent = lvl+1;
+    document.getElementById('lvl-title').textContent = LEVEL_NAMES[lvl];
+    document.getElementById('xp-now').textContent = state.xp - base;
+    document.getElementById('xp-next').textContent = lvl >= LEVELS.length-1 ? 'MAX' : next - base;
+    document.getElementById('xp-bar').style.width = pct + '%';
+    document.getElementById('total-xp').textContent = state.xp;
+    document.getElementById('done-count').textContent = state.tasks.filter(t => t.done).length;
+    const starsWrap = document.getElementById('stars-wrap');
+    starsWrap.innerHTML = '';
+    const count = Math.min(lvl+1, 5);
+    for(let i = 0; i < count; i++) starsWrap.innerHTML += '★';
+  }
+
+  let curFilter = 'all';
+
+  function renderTasks() {
+    const list = document.getElementById('task-list');
+    let tasks = state.tasks;
+    if(curFilter === 'active') tasks = tasks.filter(t => !t.done);
+    if(curFilter === 'done') tasks = tasks.filter(t => t.done);
+    if(!tasks.length) {
+      const msgs = { all:'no quests yet — add your first one!', active:'all caught up! 🎉', done:'no completed tasks yet!' };
+      list.innerHTML = `<div class="empty">${msgs[curFilter]}</div>`;
+      return;
+    }
+    list.innerHTML = tasks.map(t => `
+      <div class="task-item">
+        <div class="task-check${t.done?' done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div>
+        <div style="flex:1">
+          <div class="task-label${t.done?' done':''}">${escHtml(t.text)}</div>
+          <div class="task-meta">
+            <span class="pill ${CAT_COLORS[t.cat]||'pill-lilac'}">${t.cat}</span>
+            <span class="pill pill-lilac">+${t.xp} xp</span>
+          </div>
+        </div>
+        <div class="task-actions">
+          ${!t.done ? `<button class="btn btn-sm btn-ghost" onclick="openEdit('${t.id}')">edit</button>` : ''}
+          <button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function addTask() {
+    const inp = document.getElementById('task-input');
+    const text = inp.value.trim();
+    if(!text) { inp.focus(); return; }
+    state.tasks.unshift({ id: Date.now().toString(), text, cat: document.getElementById('cat-select').value, xp: parseInt(document.getElementById('xp-select').value), done: false });
+    inp.value = '';
+    save(); renderTasks(); renderXP();
+    showToast('quest added! go get it ✦');
+  }
+
+  document.getElementById('task-input').addEventListener('keydown', e => { if(e.key==='Enter') addTask(); });
+
+  function toggleTask(id) {
+    const t = state.tasks.find(t => t.id === id);
+    if(!t) return;
+    t.done = !t.done;
+    if(t.done) { state.xp += t.xp; showToast(`+${t.xp} XP earned! ★`); spawnConfetti(); }
+    else { state.xp = Math.max(0, state.xp - t.xp); showToast('quest reopened'); }
+    save(); renderTasks(); renderXP();
+  }
+
+  function deleteTask(id) {
+    const t = state.tasks.find(t => t.id === id);
+    if(t && t.done) state.xp = Math.max(0, state.xp - t.xp);
+    state.tasks = state.tasks.filter(t => t.id !== id);
+    save(); renderTasks(); renderXP();
+  }
+
+  function setFilter(f) {
+    curFilter = f;
+    ['all','active','done'].forEach(k => {
+      document.getElementById('f-'+k).classList.toggle('active', k === f);
+    });
+    renderTasks();
+  }
+
+  function openEdit(id) {
+    state.editingId = id;
+    const t = state.tasks.find(t => t.id === id);
+    document.getElementById('edit-input').value = t.text;
+    document.getElementById('modal').classList.add('open');
+    setTimeout(() => document.getElementById('edit-input').focus(), 100);
+  }
+
+  function saveEdit() {
+    const t = state.tasks.find(t => t.id === state.editingId);
+    const val = document.getElementById('edit-input').value.trim();
+    if(t && val) { t.text = val; save(); renderTasks(); }
+    closeModal();
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    state.editingId = null;
+  }
+
+  function handleModalClick(e) {
+    if(e.target === document.getElementById('modal')) closeModal();
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function spawnConfetti() {
+    const wrap = document.getElementById('confetti');
+    const colors = ['#ce93d8','#f48fb1','#90caf9','#a5d6a7','#ffcc80','#b39ddb','#f06292'];
+    for(let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'c-piece';
+      p.style.cssText = `left:${Math.random()*100}%;top:0;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.2+Math.random()}s;animation-delay:${Math.random()*0.4}s`;
+      wrap.appendChild(p);
+      setTimeout(() => p.remove(), 2500);
+    }
+  }
+
+  renderXP();
+  renderTasks();
+</script>
+</body>
+</html>
